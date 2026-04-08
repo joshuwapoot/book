@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Booking Services</title>
+    <style>
+        /* --- Basic CSS Styling --- */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            margin(1.05rem);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        header {
+            background-color: #007bff;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        header h1 {
+            margin: 0;
+        }
+        .booking-form {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            background-color: #fafafa;
+        }
+        .form-section {
+            flex: 1;
+        }
+        label {
+            display: block;
+            margin-bottom: 2.5rem;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="date"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; /* Important for padding not to Width the element */
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .room-list {
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+        .room-item {
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .room-item button {
+            background-color: #007bff;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+ 
+    <div class="container">
+        <header>
+            <h1>🏨 Luxury Stay Bookings</h1>
+            <p>Find your perfect room today!</p>
+        </header>
+ 
+        <!-- 1. Booking Form Section -->
+        <section class="booking-form">
+            <div class="form-section">
+                <h2>Your Details</h2>
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+ 
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+ 
+                <label for="checkin">Check-in Date:</label>
+                <input type="date" id="checkin" name="checkin" required>
+ 
+                <label for="duration">Duration (Nights):</label>
+                <input type="number" id="duration" name="duration" min="1" value="1" required>
+            </div>
+ 
+            <div class="form-section">
+                <h2>Room Selection</h2>
+                <label for="roomType">Select Room Type:</label>
+                <select id="roomType" name="roomType" required>
+                    <option value="">-- Choose a Room --</option>
+                    <option value="single">Single Room</option>
+                    <option value="double">Double Room</option>
+                    <option value="suite">Luxury Suite</option>
+                    <option value="standard">Standard Room</option>
+                </select>
+ 
+                <label for="guests">Number of Guests:</label>
+                <input type="number" id="guests" name="guests" min="1" value="2" required>
+            </div>
+ 
+            <button onclick="submitBooking()">Book Now</button>
+        </section>
+ 
+        <!-- 2. Available Rooms Section -->
+        <section class="room-list">
+            <h2>Available Rooms</h2>
+            <div id="roomAvailability">
+                <!-- Room items will be dynamically inserted here by JavaScript -->
+                <p>Loading rooms...</p>
+            </div>
+        </section>
+ 
+    </div>
+ 
+    <script>
+        // --- Basic JavaScript for Frontend Simulation ---
+ 
+        // Mock Data for demonstration purposes
+        const mockRooms = [
+            { id: 1, type: 'single', price: 150, availability: true },
+            { id: 2, type: 'double', price: 220, availability: true },
+            { id: 3, type: 'suite', price: 450, availability: false }, // Example of unavailable
+            { id: 4, type: 'standard', price: 100, availability: true }
+        ];
+ 
+        function loadRooms() {
+            const availabilityDiv = document.getElementById('roomAvailability');
+            availabilityDiv.innerHTML = ''; //クリア
+ 
+            if (mockRooms.length === 0) {
+                availabilityDiv.innerHTML = '<p>No rooms are currently available.</p>';
+                return;
+            }
+ 
+            mockRooms.forEach(room => {
+                const roomElement = document.createElement('div');
+                roomElement.className = 'room-item';
+                roomElement.innerHTML = `
+                    <div>
+                        <strong>${room.type.toUpperCase()} Room</strong>
+                        <p>Price: $${room.price} / night</p>
+                        <p>Availability: ${room.availability ? 'Available' : 'Booked'}</p>
+                    </div>
+                    <button onclick="selectRoom(${room.id})">View & Book</button>
+                `;
+                availabilityDiv.appendChild(roomElement);
+            });
+        }
+ 
+        function selectRoom(roomId) {
+            alert(`Room ID ${roomId} selected. (In a real app, this would open a detailed booking modal)`);
+            // Here you would typically update the form or navigate to a new page
+        }
+ 
+        function submitBooking() {
+            // In a real application, you would gather data from all inputs,
+            // validate it, and send it via an AJAX/Fetch request to the server.
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const checkin = document.getElementById('checkin').value;
+            const duration = document.getElementById('duration').value;
+            const roomType = document.getElementById('roomType').value;
+ 
+            if (name && email && checkin && duration && roomType) {
+                alert(`Booking Submitted Successfully Requested!
+ 
+Name: ${name}
+Email: ${email}
+Check-in: ${checkin}
+Duration: ${duration} nights
+Room Type: ${roomType}`);
+                // Reset form after successful submission (for demo purposes)
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('checkin').value = '';
+                document.getElementById('duration').value = '1';
+            } else {
+                alert("Please fill in all required fields correctly.");
+            }
+        }
+ 
+        // Initialize the page when the script loads
+        window.onload = loadRooms;
+    </script>
+</body>
+</html>
